@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>CSS3 Animations</title>
+  <style type="text/css">
+    /* ===== Part 1: two-image cross-fade (page 96) ===== */
+    @-webkit-keyframes myAnimation {
+      0%   {opacity: 1;}
+      50%  {opacity: 0;}
+      100% {opacity: 1;}
+    }
+    @keyframes myAnimation {
+      0%   {opacity: 1;}
+      50%  {opacity: 0;}
+      100% {opacity: 1;}
+    }
+
+    /* Container: gives the stacked images a fixed area */
+    #f1, #f2 {
+      position: relative;
+      width: 250px;
+      height: 250px;
+      margin-bottom: 30px;
+    }
+
+    #f1 img {
+      position: absolute;
+      left: 0px;
+      top: 0px;
+      width: 250px;
+      height: 250px;
+      -webkit-animation-name: myAnimation;
+      -webkit-animation-timing-function: ease-in-out;
+      -webkit-animation-iteration-count: infinite;
+      -webkit-animation-duration: 10s;
+      animation-name: myAnimation;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+      animation-duration: 10s;
+    }
+    #f1 img:nth-of-type(1) {
+      -webkit-animation-delay: 5s;
+      animation-delay: 5s;
+    }
+    #f1 img:nth-of-type(2) {
+      -webkit-animation-delay: 0s;
+      animation-delay: 0s;
+    }
+
+    /* ===== Part 2: three-image extension (pages 97-98) ===== */
+    /* 100 / 3 is about 33, so the keyframe points are 0%, 33%, 66% and 100% */
+    @-webkit-keyframes myAnimation3 {
+      0%   {opacity: 1;}
+      33%  {opacity: 0;}
+      66%  {opacity: 0;}
+      100% {opacity: 1;}
+    }
+    @keyframes myAnimation3 {
+      0%   {opacity: 1;}
+      33%  {opacity: 0;}
+      66%  {opacity: 0;}
+      100% {opacity: 1;}
+    }
+
+    #f2 img {
+      position: absolute;
+      left: 0px;
+      top: 0px;
+      width: 250px;
+      height: 250px;
+      -webkit-animation-name: myAnimation3;
+      -webkit-animation-timing-function: ease-in-out;
+      -webkit-animation-iteration-count: infinite;
+      -webkit-animation-duration: 15s;
+      animation-name: myAnimation3;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+      animation-duration: 15s;
+    }
+    #f2 img:nth-of-type(1) {
+      -webkit-animation-delay: 10s;
+      animation-delay: 10s;
+    }
+    #f2 img:nth-of-type(2) {
+      -webkit-animation-delay: 5s;
+      animation-delay: 5s;
+    }
+    #f2 img:nth-of-type(3) {
+      -webkit-animation-delay: 0s;
+      animation-delay: 0s;
+    }
+  </style>
+</head>
+<body>
+  <h3>Part 1: Two images (10s cycle)</h3>
+  <div id="f1">
+    <img src="img1.png">
+    <img src="img2.png">
+  </div>
+
+  <h3>Part 2: Three images (15s cycle)</h3>
+  <div id="f2">
+    <img src="img1.png">
+    <img src="img2.png">
+    <img src="img3.png">
+  </div>
+</body>
+</html>
